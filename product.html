@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Producto | PROYENOR</title>
+<style>
+:root {
+  --bg:#0b1424;
+  --panel:#111f33;
+  --orange:#ff8b32;
+  --white:#f5f7fb;
+  --muted:#a8b5c7;
+  --line:#26364c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+  padding:20px 7%;border-bottom:1px solid var(--line)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--orange)}
+main{max-width:1000px;margin:auto;padding:55px 22px}
+a{color:var(--orange);text-decoration:none}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:30px
+}
+.tag{color:var(--orange);font-weight:bold;font-size:13px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15}
+p{color:var(--muted)}
+.features{margin-top:30px}
+.features li{margin:10px 0;color:var(--muted)}
+.notice{
+  margin-top:30px;padding:18px;
+  border:1px solid var(--line);border-radius:10px;
+  color:var(--muted)
+}
+button{
+  background:var(--orange);border:0;border-radius:7px;
+  padding:10px 16px;font-weight:bold;cursor:pointer
+}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">PROYE<span>NOR</span></a>
+</header>
+
+<main>
+  <p><a href="./">← Volver al catálogo</a></p>
+
+  <article class="panel" id="product">
+    <p>Cargando producto...</p>
+  </article>
+</main>
+
+<footer>PROYENOR · Engineering & Technology</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const productId = params.get('id');
+const container = document.getElementById('product');
+
+async function loadProduct(){
+  try {
+    const response = await fetch('./data/products.json');
+    if(!response.ok) throw new Error('Catalog unavailable');
+
+    const catalog = await response.json();
+    const product = catalog.products.find(
+      item => item.id === productId || item.slug === productId
+    );
+
+    if(!product){
+      container.textContent = 'Producto no encontrado.';
+      return;
+    }
+
+    document.title = product.name_es + ' | PROYENOR';
+
+    const features = (product.features || [])
+      .map(item => `<li>${escapeHTML(item)}</li>`)
+      .join('');
+
+    container.innerHTML = `
+      <div class="tag">${escapeHTML(product.category.toUpperCase())}</div>
+      <h1>${escapeHTML(product.name_es)}</h1>
+      <p>${escapeHTML(product.description_es)}</p>
+      <div class="features">
+        <h2>Características del proyecto</h2>
+        ${features
+          ? `<ul>${features}</ul>`
+          : '<p>Estamos preparando los detalles técnicos de este proyecto.</p>'}
+      </div>
+      <div class="notice">
+        <strong>Disponibilidad comercial</strong>
+        <p>Este producto estará disponible próximamente.</p>
+      </div>
+    `;
+  } catch(error) {
+    container.textContent = 'No se pudo cargar la información del producto.';
+  }
+}
+
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[char]);
+}
+
+loadProduct();
+</script>
+</body>
+</html>
