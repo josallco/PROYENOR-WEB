@@ -176,27 +176,9 @@ footer{
     <button class="filter" data-filter="automation" data-es="Automatización" data-en="Automation">Automatización</button>
   </div>
   <div class="projects">
-    <article class="card project-card" data-category="iot">
-      <div class="symbol">🌱</div>
-      <div class="project-tag">IoT</div>
-      <h3 data-es="Riego inteligente con ESP32" data-en="ESP32 Smart Irrigation">Riego inteligente con ESP32</h3>
-      <p data-es="Monitoreo de humedad, temperatura y control automático de riego."
-         data-en="Humidity monitoring, temperature sensing and automatic irrigation control.">Monitoreo de humedad, temperatura y control automático de riego.</p>
-    </article>
-    <article class="card project-card" data-category="electronics">
-      <div class="symbol">▦</div>
-      <div class="project-tag">ELECTRONICS</div>
-      <h3 data-es="Sistemas electrónicos" data-en="Electronic Systems">Sistemas electrónicos</h3>
-      <p data-es="Diseños electrónicos y soluciones con microcontroladores."
-         data-en="Electronic designs and microcontroller-based solutions.">Diseños electrónicos y soluciones con microcontroladores.</p>
-    </article>
-    <article class="card project-card" data-category="automation">
-      <div class="symbol">🏭</div>
-      <div class="project-tag">AUTOMATION</div>
-      <h3 data-es="Automatización industrial" data-en="Industrial Automation">Automatización industrial</h3>
-      <p data-es="Sistemas de control, PLC e integración industrial."
-         data-en="Control systems, PLC programming and industrial integration.">Sistemas de control, PLC e integración industrial.</p>
-    </article>
+    <div class="projects" id="product-list">
+      <p>Loading products...</p>
+    </div>
   </div>
 </section>
 
@@ -216,30 +198,119 @@ footer{
 </footer>
 
 <script>
-const languageButton = document.getElementById('language');
-let currentLanguage = 'es';
-
-languageButton.addEventListener('click', () => {
-  currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
-  document.documentElement.lang = currentLanguage;
-  document.querySelectorAll('[data-es]').forEach(element => {
-    element.innerHTML = element.dataset[currentLanguage];
+  let currentLanguage = 'es';
+  let products = [];
+  let selectedCategory = 'all';
+  
+  const productList = document.getElementById('product-list');
+  
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+  }
+  
+  function renderProducts() {
+    const published = products.filter(product =>
+      product.visible === true &&
+      product.status === 'published' &&
+      (selectedCategory === 'all' ||
+       product.category === selectedCategory)
+    );
+  
+    if (published.length === 0) {
+      productList.innerHTML = `
+        <p style="color:#a8b5c7">
+          ${currentLanguage === 'es'
+            ? 'Estamos preparando nuevos proyectos. Próximamente encontrarás nuestro catálogo.'
+            : 'We are preparing new projects. Our catalog will be available soon.'}
+        </p>`;
+      return;
+    }
+  
+    productList.innerHTML = published.map(product => {
+      const name = currentLanguage === 'es'
+        ? product.name_es : product.name_en;
+      const description = currentLanguage === 'es'
+        ? product.description_es : product.description_en;
+  
+      return `
+        <article class="card project-card"
+          data-category="${escapeHTML(product.category)}">
+          <div class="project-tag">
+            ${escapeHTML(product.category.toUpperCase())}
+          </div>
+          <h3>${escapeHTML(name)}</h3>
+          <p>${escapeHTML(description)}</p>
+          <p class="project-tag">
+            ${currentLanguage === 'es'
+              ? 'Consultar disponibilidad'
+              : 'Availability coming soon'}
+          </p>
+        </article>`;
+    }).join('');
+  }
+  
+  // Cargar catálogo desde el archivo JSON
+  async function loadProducts() {
+    try {
+      const response = await fetch('./data/products.json');
+  
+      if (!response.ok) {
+        throw new Error('Catalog unavailable');
+      }
+  
+      const catalog = await response.json();
+      products = catalog.products || [];
+      renderProducts();
+  
+    } catch (error) {
+      productList.textContent =
+        currentLanguage === 'es'
+          ? 'No se pudo cargar el catálogo. Intenta nuevamente más tarde.'
+          : 'The catalog could not be loaded. Please try again later.';
+    }
+  }
+  
+  // Cambiar idioma
+  document.getElementById('language').addEventListener('click', () => {
+    currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+  
+    document.documentElement.lang = currentLanguage;
+  
+    document.querySelectorAll('[data-es]').forEach(element => {
+      element.innerHTML = element.dataset[currentLanguage];
+    });
+  
+    document.getElementById('language').textContent =
+      currentLanguage === 'es' ? 'EN' : 'ES';
+  
+    renderProducts();
   });
-  languageButton.textContent = currentLanguage === 'es' ? 'EN' : 'ES';
-});
-
-document.querySelectorAll('.filter').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    const selected = button.dataset.filter;
-    document.querySelectorAll('.project-card').forEach(card => {
-      card.hidden = selected !== 'all' && card.dataset.category !== selected;
+  
+  // Filtrar categorías
+  document.querySelectorAll('.filter').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(item =>
+        item.classList.remove('active')
+      );
+  
+      button.classList.add('active');
+      selectedCategory = button.dataset.filter;
+      renderProducts();
     });
   });
-});
-
-document.getElementById('year').textContent = new Date().getFullYear();
+  
+  // Año del sitio
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+  
+  // Iniciar catálogo
+  loadProducts();
 </script>
 </body>
 </html>
