@@ -1,0 +1,57 @@
+{
+  "brand": "PROYENOR",
+  "version": "1.0",
+  "languages": ["es", "en"],
+  "categories": [
+    {
+      "id": "iot",
+      "name_es": "Proyectos IoT",
+      "name_en": "IoT Projects"
+    },
+    {
+      "id": "electronics",
+      "name_es": "Electrónica",
+      "name_en": "Electronics"
+    },
+    {
+      "id": "automation",
+      "name_es": "Automatización industrial",
+      "name_en": "Industrial Automation"
+    },
+    {
+      "id": "hardware",
+      "name_es": "Hardware completo",
+      "name_en": "Complete Hardware"
+    }
+  ],
+  "product_types": [
+    "digital_project",
+    "complete_hardware",
+    "professional_package"
+  ],
+  "products": [
+    {
+      "id": "PRY-IOT-001",
+      "slug": "smart-irrigation-esp32",
+      "name_es": "Sistema de riego inteligente con ESP32",
+      "name_en": "ESP32 Smart Irrigation System",
+      "category": "iot",
+      "product_type": [
+        "digital_project",
+        "complete_hardware",
+        "professional_package"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": "assets/images/smart-irrigation.jpg",
+      "description_es": "Sistema modular de riego automático con monitoreo de humedad, temperatura y energía solar.",
+      "description_en": "Modular automatic irrigation system with soil moisture, temperature and solar energy monitoring.",
+      "features": [],
+      "files": [],
+      "license": "pending"
+    }
+  ]
+}
