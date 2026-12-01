@@ -49,6 +49,20 @@
       "image": "assets/images/smart-irrigation.jpg",
       "description_es": "Sistema modular de riego automático con monitoreo de humedad, temperatura y energía solar.",
       "description_en": "Modular automatic irrigation system with soil moisture, temperature and solar energy monitoring.",
+"features_es": [
+  "Monitoreo de humedad del suelo",
+  "Medición de temperatura y humedad ambiental",
+  "Riego automático mediante bomba",
+  "Alimentación mediante panel solar y batería",
+  "Monitoreo de energía"
+],
+"features_en": [
+  "Soil moisture monitoring",
+  "Air temperature and humidity measurement",
+  "Automatic irrigation using a water pump",
+  "Solar panel and battery power supply",
+  "Energy monitoring"
+],
       "features": [],
       "files": [],
       "license": "pending"
