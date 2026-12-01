@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1424">
+<title>PROYENOR | Engineering & Technology</title>
+<meta name="description" content="PROYENOR - Digital engineering projects, electronics, IoT and industrial automation.">
+<style>
+:root {
+  --bg:#0b1424;
+  --panel:#111f33;
+  --orange:#ff8b32;
+  --white:#f5f7fb;
+  --muted:#a8b5c7;
+  --line:#26364c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0b1424ee;border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px)
+}
+nav{
+  max-width:1150px;margin:auto;padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:22px;align-items:center;font-size:14px}
+.links a:hover{color:var(--orange)}
+.lang{
+  border:1px solid var(--orange);background:transparent;
+  color:var(--white);padding:8px 13px;border-radius:7px;cursor:pointer
+}
+.hero{
+  max-width:1150px;margin:auto;padding:100px 22px 85px;
+  display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center
+}
+.eyebrow{color:var(--orange);font-weight:bold;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(42px,6vw,70px);line-height:1.08;margin:18px 0}
+h1 span{color:var(--orange)}
+.hero p{color:var(--muted);max-width:610px;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:13px 20px;border-radius:7px;
+  background:var(--orange);color:#111827;font-weight:bold
+}
+.btn.secondary{background:transparent;color:white;border:1px solid var(--line)}
+.circuit{
+  min-height:280px;border:1px solid #344a66;border-radius:20px;
+  background:radial-gradient(circle at 50% 50%,#244267,#111f33 65%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;position:relative;overflow:hidden
+}
+.circuit:after{
+  content:"";position:absolute;inset:20px;
+  border:1px solid #ff8b3260;border-radius:50%;
+}
+section{max-width:1150px;margin:auto;padding:65px 22px}
+.section-title{font-size:32px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 30px}
+.categories,.projects{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:23px;transition:.2s
+}
+.card:hover{transform:translateY(-4px);border-color:var(--orange)}
+.card .symbol{font-size:30px}
+.card h3{margin:12px 0 5px}
+.card p{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filter{
+  background:transparent;color:white;border:1px solid var(--line);
+  padding:9px 15px;border-radius:20px;cursor:pointer
+}
+.filter.active{background:var(--orange);color:#111827;border-color:var(--orange)}
+.project-tag{color:var(--orange);font-size:12px;font-weight:bold}
+.project-card[hidden]{display:none}
+.cta{
+  background:linear-gradient(120deg,#172b45,#233e5e);
+  border:1px solid var(--line);border-radius:15px;padding:40px;text-align:center
+}
+footer{
+  border-top:1px solid var(--line);padding:28px 22px;
+  text-align:center;color:var(--muted);font-size:13px
+}
+@media(max-width:760px){
+  .links{gap:10px;font-size:12px}
+  .hero{grid-template-columns:1fr;padding-top:65px}
+  .circuit{min-height:190px}
+  .categories,.projects{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  nav{flex-wrap:wrap}
+  .links{order:3;width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a class="logo" href="#">PROYE<span>NOR</span></a>
+  <div class="links">
+    <a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+    <a href="#categorias" data-es="Áreas" data-en="Fields">Áreas</a>
+    <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+    <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    <button class="lang" id="language">EN</button>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <div class="eyebrow">ENGINEERING · ELECTRONICS · IoT</div>
+    <h1 data-es="Ingeniería que se convierte en <span>soluciones</span>"
+        data-en="Engineering turned into <span>solutions</span>">
+      Ingeniería que se convierte en <span>soluciones</span>
+    </h1>
+    <p data-es="Descubre proyectos digitales de electrónica, sistemas IoT y automatización industrial. Diseños y recursos técnicos para llevar tus ideas a la práctica."
+       data-en="Discover digital projects in electronics, IoT systems and industrial automation. Technical designs and resources to turn ideas into reality.">
+      Descubre proyectos digitales de electrónica, sistemas IoT y automatización industrial. Diseños y recursos técnicos para llevar tus ideas a la práctica.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#proyectos" data-es="Explorar proyectos" data-en="Explore projects">Explorar proyectos</a>
+      <a class="btn secondary" href="#categorias" data-es="Nuestras áreas" data-en="Our fields">Nuestras áreas</a>
+    </div>
+  </div>
+  <div class="circuit" aria-label="Electrónica e ingeniería">⚙️</div>
+</section>
+
+<section id="categorias">
+  <h2 class="section-title" data-es="Áreas de especialización" data-en="Areas of expertise">Áreas de especialización</h2>
+  <p class="subtitle" data-es="Soluciones técnicas en diferentes disciplinas." data-en="Technical solutions across different disciplines.">Soluciones técnicas en diferentes disciplinas.</p>
+  <div class="categories">
+    <article class="card">
+      <div class="symbol">⌁</div>
+      <h3>IoT Projects</h3>
+      <p data-es="Sensores, monitoreo remoto, telemetría y sistemas inteligentes."
+         data-en="Sensors, remote monitoring, telemetry and smart systems.">Sensores, monitoreo remoto, telemetría y sistemas inteligentes.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">⌘</div>
+      <h3>Electronics</h3>
+      <p data-es="Microcontroladores, circuitos electrónicos, PCB y prototipos."
+         data-en="Microcontrollers, electronic circuits, PCBs and prototypes.">Microcontroladores, circuitos electrónicos, PCB y prototipos.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">⚙</div>
+      <h3>Industrial Automation</h3>
+      <p data-es="PLC, instrumentación, control y automatización industrial."
+         data-en="PLC, instrumentation, control and industrial automation.">PLC, instrumentación, control y automatización industrial.</p>
+    </article>
+  </div>
+</section>
+
+<section id="proyectos">
+  <h2 class="section-title" data-es="Proyectos destacados" data-en="Featured projects">Proyectos destacados</h2>
+  <p class="subtitle" data-es="Una muestra de las soluciones que desarrollamos."
+     data-en="A preview of the solutions we develop.">Una muestra de las soluciones que desarrollamos.</p>
+  <div class="filters">
+    <button class="filter active" data-filter="all" data-es="Todos" data-en="All">Todos</button>
+    <button class="filter" data-filter="iot">IoT</button>
+    <button class="filter" data-filter="electronics" data-es="Electrónica" data-en="Electronics">Electrónica</button>
+    <button class="filter" data-filter="automation" data-es="Automatización" data-en="Automation">Automatización</button>
+  </div>
+  <div class="projects">
+    <article class="card project-card" data-category="iot">
+      <div class="symbol">🌱</div>
+      <div class="project-tag">IoT</div>
+      <h3 data-es="Riego inteligente con ESP32" data-en="ESP32 Smart Irrigation">Riego inteligente con ESP32</h3>
+      <p data-es="Monitoreo de humedad, temperatura y control automático de riego."
+         data-en="Humidity monitoring, temperature sensing and automatic irrigation control.">Monitoreo de humedad, temperatura y control automático de riego.</p>
+    </article>
+    <article class="card project-card" data-category="electronics">
+      <div class="symbol">▦</div>
+      <div class="project-tag">ELECTRONICS</div>
+      <h3 data-es="Sistemas electrónicos" data-en="Electronic Systems">Sistemas electrónicos</h3>
+      <p data-es="Diseños electrónicos y soluciones con microcontroladores."
+         data-en="Electronic designs and microcontroller-based solutions.">Diseños electrónicos y soluciones con microcontroladores.</p>
+    </article>
+    <article class="card project-card" data-category="automation">
+      <div class="symbol">🏭</div>
+      <div class="project-tag">AUTOMATION</div>
+      <h3 data-es="Automatización industrial" data-en="Industrial Automation">Automatización industrial</h3>
+      <p data-es="Sistemas de control, PLC e integración industrial."
+         data-en="Control systems, PLC programming and industrial integration.">Sistemas de control, PLC e integración industrial.</p>
+    </article>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="cta">
+    <h2 data-es="Construyamos soluciones tecnológicas" data-en="Let's build technological solutions">Construyamos soluciones tecnológicas</h2>
+    <p data-es="Conoce nuestros proyectos y descubre nuevas posibilidades."
+       data-en="Explore our projects and discover new possibilities.">Conoce nuestros proyectos y descubre nuevas posibilidades.</p>
+    <a class="btn" href="#proyectos" data-es="Ver catálogo" data-en="View catalog">Ver catálogo</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="year"></span> PROYENOR · Engineering & Technology
+  <br>Electronics · IoT · Industrial Automation
+</footer>
+
+<script>
+const languageButton = document.getElementById('language');
+let currentLanguage = 'es';
+
+languageButton.addEventListener('click', () => {
+  currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll('[data-es]').forEach(element => {
+    element.innerHTML = element.dataset[currentLanguage];
+  });
+  languageButton.textContent = currentLanguage === 'es' ? 'EN' : 'ES';
+});
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const selected = button.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.hidden = selected !== 'all' && card.dataset.category !== selected;
+    });
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
