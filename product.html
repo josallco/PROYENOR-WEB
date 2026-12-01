@@ -2,148 +2,479 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Producto | PROYENOR</title>
-<style>
-:root {
-  --bg:#0b1424;
-  --panel:#111f33;
-  --orange:#ff8b32;
-  --white:#f5f7fb;
-  --muted:#a8b5c7;
-  --line:#26364c;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,sans-serif;line-height:1.6
-}
-header{
-  padding:20px 7%;border-bottom:1px solid var(--line)
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--orange)}
-main{max-width:1000px;margin:auto;padding:55px 22px}
-a{color:var(--orange);text-decoration:none}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:30px
-}
-.tag{color:var(--orange);font-weight:bold;font-size:13px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.15}
-p{color:var(--muted)}
-.features{margin-top:30px}
-.features li{margin:10px 0;color:var(--muted)}
-.notice{
-  margin-top:30px;padding:18px;
-  border:1px solid var(--line);border-radius:10px;
-  color:var(--muted)
-}
-button{
-  background:var(--orange);border:0;border-radius:7px;
-  padding:10px 16px;font-weight:bold;cursor:pointer
-}
-footer{text-align:center;padding:25px;color:var(--muted)}
-</style>
-</head>
-<body>
-<header>
-  <a class="logo" href="./">PROYE<span>NOR</span></a>
-  <button id="language" class="lang">EN</button>
-</header>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<main>
-  <p><a href="./">← Volver al catálogo</a></p>
+  <meta name="description" content="Proyectos de ingeniería, electrónica, automatización e IoT de PROYENOR.">
 
-  <article class="panel" id="product">
-    <p>Cargando producto...</p>
-  </article>
-</main>
+  <title>Producto | PROYENOR</title>
 
-<footer>PROYENOR · Engineering & Technology</footer>
-
-<script>
-
-const params = new URLSearchParams(location.search);
-const productId = params.get('id');
-const container = document.getElementById('product');
-const languageButton = document.getElementById('language');
-
-let currentLanguage = 'es';
-let product = null;
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-    '"':'&quot;', "'":'&#39;'
-  })[char]);
-}
-
-function renderProduct() {
-  const en = currentLanguage === 'en';
-
-  const name = en ? product.name_en : product.name_es;
-  const description = en
-    ? product.description_en : product.description_es;
-  const features = en
-    ? (product.features_en || [])
-    : (product.features_es || []);
-
-  document.documentElement.lang = currentLanguage;
-  document.title = name + ' | PROYENOR';
-  languageButton.textContent = en ? 'ES' : 'EN';
-
-  container.innerHTML = `
-    <div class="tag">${escapeHTML(product.category.toUpperCase())}</div>
-    <h1>${escapeHTML(name)}</h1>
-    <p>${escapeHTML(description)}</p>
-
-    <div class="features">
-      <h2>${en ? 'Project features' : 'Características del proyecto'}</h2>
-      ${features.length
-        ? `<ul>${features.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`
-        : `<p>${en ? 'Technical details coming soon.' : 'Estamos preparando los detalles técnicos.'}</p>`}
-    </div>
-
-    <div class="notice">
-      <strong>${en ? 'Commercial availability' : 'Disponibilidad comercial'}</strong>
-      <p>${en
-        ? 'This product will be available soon.'
-        : 'Este producto estará disponible próximamente.'}</p>
-    </div>
-  `;
-}
-
-async function loadProduct() {
-  try {
-    const response = await fetch('./data/products.json');
-    if (!response.ok) throw new Error('Catalog unavailable');
-
-    const catalog = await response.json();
-    product = catalog.products.find(
-      item => item.id === productId || item.slug === productId
-    );
-
-    if (!product) {
-      container.textContent = 'Producto no encontrado.';
-      return;
+  <style>
+    :root {
+      --bg: #0b1424;
+      --panel: #111f33;
+      --orange: #ff8b32;
+      --white: #f5f7fb;
+      --muted: #a8b5c7;
+      --line: #26364c;
     }
 
-    renderProduct();
-  } catch (error) {
-    container.textContent = 'No se pudo cargar el producto.';
-  }
-}
+    * {
+      box-sizing: border-box;
+    }
 
-languageButton.addEventListener('click', () => {
-  if (!product) return;
-  currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
-  renderProduct();
-});
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-loadProduct();
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 7%;
+      border-bottom: 1px solid var(--line);
+    }
 
-</script>
+    .logo {
+      color: var(--white);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .language-button {
+      background: var(--orange);
+      color: #111;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px 70px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .product-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    .product-image {
+      display: block;
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 45px);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-top: 30px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .features {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .features li {
+      margin: 10px 0;
+    }
+
+    .notice {
+      margin-top: 35px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .notice strong {
+      color: var(--orange);
+    }
+
+    .notice p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .status {
+      color: var(--muted);
+      padding: 25px 0;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 20px;
+      }
+
+      .product-panel {
+        padding: 20px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="./">
+      PROYE<span>NOR</span>
+    </a>
+
+    <button
+      id="languageButton"
+      class="language-button"
+      type="button">
+      EN
+    </button>
+  </header>
+
+  <main>
+
+    <a id="backLink" class="back-link" href="./">
+      ← Volver al catálogo
+    </a>
+
+    <article
+      id="product"
+      class="product-panel"
+      aria-live="polite">
+
+      <p class="status">
+        Cargando producto...
+      </p>
+
+    </article>
+
+  </main>
+
+  <footer>
+    PROYENOR · Engineering & Technology
+  </footer>
+
+  <script>
+    // =====================================
+    // 1. VARIABLES PRINCIPALES
+    // =====================================
+
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    const productId = params.get("id");
+
+    const container =
+      document.getElementById("product");
+
+    const languageButton =
+      document.getElementById("languageButton");
+
+    const backLink =
+      document.getElementById("backLink");
+
+    let currentLanguage =
+      params.get("lang") === "en" ? "en" : "es";
+
+    let product = null;
+
+
+    // =====================================
+    // 2. TRADUCCIONES GENERALES
+    // =====================================
+
+    const translations = {
+      es: {
+        loading: "Cargando producto...",
+        notFound: "Producto no encontrado.",
+        error: "No se pudo cargar la información del producto.",
+        back: "← Volver al catálogo",
+        features: "Características del proyecto",
+        availability: "Disponibilidad comercial",
+        comingSoon: "Este producto estará disponible próximamente.",
+        details: "Estamos preparando los detalles técnicos de este proyecto.",
+        category: "Categoría"
+      },
+
+      en: {
+        loading: "Loading product...",
+        notFound: "Product not found.",
+        error: "Unable to load product information.",
+        back: "← Back to catalog",
+        features: "Project features",
+        availability: "Commercial availability",
+        comingSoon: "This product will be available soon.",
+        details: "Technical details for this project are being prepared.",
+        category: "Category"
+      }
+    };
+
+
+    // =====================================
+    // 3. SEGURIDAD DE TEXTO HTML
+    // =====================================
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(
+        /[&<>"']/g,
+        function(char) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          }[char];
+        }
+      );
+    }
+
+
+    // =====================================
+    // 4. ACTUALIZAR IDIOMA
+    // =====================================
+
+    function updateLanguage() {
+
+      const t = translations[currentLanguage];
+
+      document.documentElement.lang =
+        currentLanguage;
+
+      languageButton.textContent =
+        currentLanguage === "es" ? "EN" : "ES";
+
+      backLink.textContent = t.back;
+
+      const newUrl = new URL(window.location.href);
+
+      newUrl.searchParams.set(
+        "lang",
+        currentLanguage
+      );
+
+      window.history.replaceState(
+        {},
+        "",
+        newUrl
+      );
+
+      if (product) {
+        renderProduct();
+      }
+    }
+
+
+    // =====================================
+    // 5. MOSTRAR PRODUCTO
+    // =====================================
+
+    function renderProduct() {
+
+      const en = currentLanguage === "en";
+
+      const t = translations[currentLanguage];
+
+      const name = en
+        ? (product.name_en || product.name_es)
+        : product.name_es;
+
+      const description = en
+        ? (product.description_en || product.description_es)
+        : product.description_es;
+
+      const features = en
+        ? (product.features_en || [])
+        : (product.features_es || []);
+
+      const categoryNames = {
+        iot: en ? "IoT Projects" : "Proyectos IoT",
+        electronics: en ? "Electronics" : "Electrónica",
+        automation: en ? "Industrial Automation" : "Automatización industrial",
+        hardware: en ? "Complete Hardware" : "Hardware completo"
+      };
+
+      document.title = name + " | PROYENOR";
+
+      const imageHTML = product.image
+        ? `
+          <img
+            class="product-image"
+            src="./${escapeHTML(product.image)}"
+            alt="${escapeHTML(name)}"
+            onerror="this.style.display='none'">
+        `
+        : "";
+
+      const featuresHTML = features.length > 0
+        ? `
+          <ul class="features">
+            ${features.map(feature =>
+              `<li>${escapeHTML(feature)}</li>`
+            ).join("")}
+          </ul>
+        `
+        : `<p class="description">${t.details}</p>`;
+
+      container.innerHTML = `
+        ${imageHTML}
+
+        <div class="tag">
+          ${escapeHTML(
+            categoryNames[product.category] ||
+            product.category ||
+            t.category
+          )}
+        </div>
+
+        <h1>${escapeHTML(name)}</h1>
+
+        <p class="description">
+          ${escapeHTML(description)}
+        </p>
+
+        <section>
+          <h2>${t.features}</h2>
+          ${featuresHTML}
+        </section>
+
+        <section class="notice">
+          <strong>${t.availability}</strong>
+          <p>${t.comingSoon}</p>
+        </section>
+      `;
+    }
+
+
+    // =====================================
+    // 6. CARGAR CATÁLOGO JSON
+    // =====================================
+
+    async function loadProduct() {
+
+      if (!productId) {
+        container.textContent =
+          translations[currentLanguage].notFound;
+        return;
+      }
+
+      try {
+
+        const response = await fetch(
+          "./data/products.json?v=3",
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Catalog unavailable");
+        }
+
+        const catalog = await response.json();
+
+        product = catalog.products.find(
+          item =>
+            item.id === productId ||
+            item.slug === productId
+        );
+
+        if (!product) {
+          container.textContent =
+            translations[currentLanguage].notFound;
+          return;
+        }
+
+        renderProduct();
+
+      } catch (error) {
+
+        console.error(error);
+
+        container.textContent =
+          translations[currentLanguage].error;
+      }
+    }
+
+
+    // =====================================
+    // 7. BOTÓN DE CAMBIO DE IDIOMA
+    // =====================================
+
+    languageButton.addEventListener(
+      "click",
+      function() {
+
+        currentLanguage =
+          currentLanguage === "es" ? "en" : "es";
+
+        updateLanguage();
+
+      }
+    );
+
+
+    // =====================================
+    // 8. INICIALIZACIÓN
+    // =====================================
+
+    updateLanguage();
+    loadProduct();
+
+  </script>
+
 </body>
 </html>
