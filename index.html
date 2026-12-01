@@ -237,19 +237,25 @@ footer{
         ? product.description_es : product.description_en;
   
       return `
-        <article class="card project-card"
-          data-category="${escapeHTML(product.category)}">
-          <div class="project-tag">
-            ${escapeHTML(product.category.toUpperCase())}
-          </div>
-          <h3>${escapeHTML(name)}</h3>
-          <p>${escapeHTML(description)}</p>
-          <p class="project-tag">
-            ${currentLanguage === 'es'
-              ? 'Consultar disponibilidad'
-              : 'Availability coming soon'}
-          </p>
-        </article>`;
+    <a class="card project-card"
+       style="display:block"
+       href="./product.html?id=${encodeURIComponent(product.id)}"
+       data-category="${escapeHTML(product.category)}">
+  
+      <div class="project-tag">
+        ${escapeHTML(product.category.toUpperCase())}
+      </div>
+  
+      <h3>${escapeHTML(name)}</h3>
+      <p>${escapeHTML(description)}</p>
+  
+      <p class="project-tag">
+        ${currentLanguage === 'es'
+          ? 'VER DETALLES →'
+          : 'VIEW DETAILS →'}
+      </p>
+
+  </a>`;
     }).join('');
   }
   
