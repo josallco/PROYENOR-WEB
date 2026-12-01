@@ -50,6 +50,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 <body>
 <header>
   <a class="logo" href="./">PROYE<span>NOR</span></a>
+  <button id="language" class="lang">EN</button>
 </header>
 
 <main>
@@ -63,59 +64,86 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 <footer>PROYENOR · Engineering & Technology</footer>
 
 <script>
+
 const params = new URLSearchParams(location.search);
 const productId = params.get('id');
 const container = document.getElementById('product');
+const languageButton = document.getElementById('language');
 
-async function loadProduct(){
+let currentLanguage = 'es';
+let product = null;
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+function renderProduct() {
+  const en = currentLanguage === 'en';
+
+  const name = en ? product.name_en : product.name_es;
+  const description = en
+    ? product.description_en : product.description_es;
+  const features = en
+    ? (product.features_en || [])
+    : (product.features_es || []);
+
+  document.documentElement.lang = currentLanguage;
+  document.title = name + ' | PROYENOR';
+  languageButton.textContent = en ? 'ES' : 'EN';
+
+  container.innerHTML = `
+    <div class="tag">${escapeHTML(product.category.toUpperCase())}</div>
+    <h1>${escapeHTML(name)}</h1>
+    <p>${escapeHTML(description)}</p>
+
+    <div class="features">
+      <h2>${en ? 'Project features' : 'Características del proyecto'}</h2>
+      ${features.length
+        ? `<ul>${features.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`
+        : `<p>${en ? 'Technical details coming soon.' : 'Estamos preparando los detalles técnicos.'}</p>`}
+    </div>
+
+    <div class="notice">
+      <strong>${en ? 'Commercial availability' : 'Disponibilidad comercial'}</strong>
+      <p>${en
+        ? 'This product will be available soon.'
+        : 'Este producto estará disponible próximamente.'}</p>
+    </div>
+  `;
+}
+
+async function loadProduct() {
   try {
     const response = await fetch('./data/products.json');
-    if(!response.ok) throw new Error('Catalog unavailable');
+    if (!response.ok) throw new Error('Catalog unavailable');
 
     const catalog = await response.json();
-    const product = catalog.products.find(
+    product = catalog.products.find(
       item => item.id === productId || item.slug === productId
     );
 
-    if(!product){
+    if (!product) {
       container.textContent = 'Producto no encontrado.';
       return;
     }
 
-    document.title = product.name_es + ' | PROYENOR';
-
-    const features = (product.features || [])
-      .map(item => `<li>${escapeHTML(item)}</li>`)
-      .join('');
-
-    container.innerHTML = `
-      <div class="tag">${escapeHTML(product.category.toUpperCase())}</div>
-      <h1>${escapeHTML(product.name_es)}</h1>
-      <p>${escapeHTML(product.description_es)}</p>
-      <div class="features">
-        <h2>Características del proyecto</h2>
-        ${features
-          ? `<ul>${features}</ul>`
-          : '<p>Estamos preparando los detalles técnicos de este proyecto.</p>'}
-      </div>
-      <div class="notice">
-        <strong>Disponibilidad comercial</strong>
-        <p>Este producto estará disponible próximamente.</p>
-      </div>
-    `;
-  } catch(error) {
-    container.textContent = 'No se pudo cargar la información del producto.';
+    renderProduct();
+  } catch (error) {
+    container.textContent = 'No se pudo cargar el producto.';
   }
 }
 
-function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  })[char]);
-}
+languageButton.addEventListener('click', () => {
+  if (!product) return;
+  currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+  renderProduct();
+});
 
 loadProduct();
+
 </script>
 </body>
 </html>
