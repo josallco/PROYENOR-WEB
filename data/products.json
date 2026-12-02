@@ -1,7 +1,10 @@
 {
   "brand": "PROYENOR",
   "version": "1.0",
-  "languages": ["es", "en"],
+  "languages": [
+    "es",
+    "en"
+  ],
   "categories": [
     {
       "id": "iot",
@@ -22,6 +25,16 @@
       "id": "hardware",
       "name_es": "Hardware completo",
       "name_en": "Complete Hardware"
+    },
+    {
+      "id": "cad",
+      "name_es": "Diseño CAD y mecánico",
+      "name_en": "CAD & Mechanical Design"
+    },
+    {
+      "id": "instrumentation",
+      "name_es": "Instrumentación y medición",
+      "name_en": "Instrumentation & Measurement"
     }
   ],
   "product_types": [
@@ -49,26 +62,365 @@
       "image": "assets/images/smart-irrigation.jpg",
       "description_es": "Sistema modular de riego automático con monitoreo de humedad, temperatura y energía solar.",
       "description_en": "Modular automatic irrigation system with soil moisture, temperature and solar energy monitoring.",
-
-      
-"features": [],
-"features_es": [
-  "Monitoreo de humedad del suelo",
-  "Medición de temperatura y humedad ambiental",
-  "Riego automático mediante bomba",
-  "Alimentación mediante panel solar y batería",
-  "Monitoreo de energía"
-],
-"features_en": [
-  "Soil moisture monitoring",
-  "Air temperature and humidity measurement",
-  "Automatic irrigation using a water pump",
-  "Solar panel and battery power supply",
-  "Energy monitoring"
-],
-"files": [],
-"license": "pending"
-
+      "features": [],
+      "features_es": [
+        "Monitoreo de humedad del suelo",
+        "Medición de temperatura y humedad ambiental",
+        "Riego automático mediante bomba",
+        "Alimentación mediante panel solar y batería",
+        "Monitoreo de energía"
+      ],
+      "features_en": [
+        "Soil moisture monitoring",
+        "Air temperature and humidity measurement",
+        "Automatic irrigation using a water pump",
+        "Solar panel and battery power supply",
+        "Energy monitoring"
+      ],
+      "files": [],
+      "license": "pending"
+    },
+    {
+      "id": "PRY-CAD-001",
+      "slug": "robot-arm-solidworks",
+      "name_es": "Brazo robótico 3D – Modelo CAD",
+      "name_en": "3D Robotic Arm – CAD Model",
+      "category": "cad",
+      "product_type": [
+        "digital_project"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": null,
+      "description_es": "Modelo de brazo robótico organizado como ensamblaje SOLIDWORKS, con piezas individuales y archivos STL asociados. La cinemática, dimensiones y capacidad de fabricación están pendientes de verificación.",
+      "description_en": "Robotic arm model organized as a SOLIDWORKS assembly, with individual parts and associated STL files. Kinematics, dimensions and manufacturability are pending verification.",
+      "features_es": [
+        "Ensamblaje SOLIDWORKS identificado: Ensamblaje1.SLDASM",
+        "Piezas individuales SOLIDWORKS (.SLDPRT)",
+        "Exportaciones STL identificadas",
+        "Requiere comprobar referencias, geometría y montaje"
+      ],
+      "features_en": [
+        "Identified SOLIDWORKS assembly: Ensamblaje1.SLDASM",
+        "Individual SOLIDWORKS parts (.SLDPRT)",
+        "STL exports identified",
+        "References, geometry and assembly require verification"
+      ],
+      "technologies_es": [
+        "SOLIDWORKS",
+        "STL"
+      ],
+      "technologies_en": [
+        "SOLIDWORKS",
+        "STL"
+      ],
+      "included_es": [
+        "Ensamblaje y piezas CAD",
+        "Archivos STL asociados"
+      ],
+      "included_en": [
+        "CAD assembly and parts",
+        "Associated STL files"
+      ],
+      "validation_notes_es": [
+        "Verificar que el ensamblaje abra sin referencias rotas",
+        "Revisar dimensiones, materiales y movilidad",
+        "Confirmar derechos de autor y preparar imágenes renderizadas"
+      ],
+      "validation_notes_en": [
+        "Verify the assembly opens without broken references",
+        "Review dimensions, materials and movement",
+        "Confirm ownership rights and prepare rendered images"
+      ],
+      "files": [
+        ".SLDASM",
+        ".SLDPRT",
+        ".STL"
+      ],
+      "license": "pending",
+      "audit_status": "preliminary"
+    },
+    {
+      "id": "PRY-PLC-001",
+      "slug": "zelio-ascensor",
+      "name_es": "Control de ascensor con Zelio",
+      "name_en": "Zelio Elevator Control",
+      "category": "automation",
+      "product_type": [
+        "digital_project",
+        "professional_package"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": null,
+      "description_es": "Proyecto de automatización de ascensor con archivos de programa Zelio en dos versiones, documento de tags e imagen GIF. La lógica, entradas/salidas y simulación deben validarse antes de ofrecerlo como solución funcional.",
+      "description_en": "Elevator automation project with two versions of a Zelio program file, a tag document and a GIF image. Logic, I/O mapping and simulation must be validated before offering it as a working solution.",
+      "features_es": [
+        "Dos archivos de programa: ASCENSOR.zm2 y ASCENSOR_rev2.zm2",
+        "Documento tags programa.docx",
+        "Imagen ascensor.gif",
+        "Pendiente comparar versiones y validar secuencias"
+      ],
+      "features_en": [
+        "Two program files: ASCENSOR.zm2 and ASCENSOR_rev2.zm2",
+        "Tag document: tags programa.docx",
+        "Elevator image: ascensor.gif",
+        "Version comparison and sequence validation pending"
+      ],
+      "technologies_es": [
+        "Zelio Soft / Zelio Logic (formato .zm2)"
+      ],
+      "technologies_en": [
+        "Zelio Soft / Zelio Logic (.zm2 format)"
+      ],
+      "included_es": [
+        "Archivos .zm2",
+        "Documento de tags",
+        "Imagen GIF"
+      ],
+      "included_en": [
+        ".zm2 files",
+        "Tag document",
+        "GIF image"
+      ],
+      "validation_notes_es": [
+        "Confirmar modelo exacto de relé Zelio y versión de software",
+        "Comparar ASCENSOR y ASCENSOR_rev2",
+        "Verificar maniobras, enclavamientos y condiciones de seguridad; no usar para controlar un ascensor real sin ingeniería y certificación adecuadas"
+      ],
+      "validation_notes_en": [
+        "Confirm the exact Zelio relay model and software version",
+        "Compare ASCENSOR and ASCENSOR_rev2",
+        "Verify sequences, interlocks and safety conditions; do not use to control a real elevator without appropriate engineering and certification"
+      ],
+      "files": [
+        ".zm2",
+        ".docx",
+        ".gif",
+        ".ai"
+      ],
+      "license": "pending",
+      "audit_status": "preliminary"
+    },
+    {
+      "id": "PRY-IOT-002",
+      "slug": "contador-personas-arduino",
+      "name_es": "Contador de personas con Arduino",
+      "name_en": "Arduino People Counter",
+      "category": "electronics",
+      "product_type": [
+        "digital_project",
+        "complete_hardware"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": null,
+      "description_es": "Prototipo Arduino con dos sensores ultrasónicos, pantalla LCD RGB 16×2, indicadores LED y zumbador. El código fuente fue identificado, pero la lógica de dirección de paso y el conteo requieren correcciones y pruebas.",
+      "description_en": "Arduino prototype using two ultrasonic sensors, a 16×2 RGB LCD, LED indicators and a buzzer. Source code was identified, but direction detection and counting logic require corrections and testing.",
+      "features_es": [
+        "Código fuente Arduino (.ino)",
+        "Dos sensores ultrasónicos",
+        "Pantalla LCD RGB 16×2 mediante I2C",
+        "Indicadores LED y zumbador",
+        "Conteo de entradas y salidas pendiente de validación"
+      ],
+      "features_en": [
+        "Arduino source code (.ino)",
+        "Two ultrasonic sensors",
+        "16×2 RGB LCD via I2C",
+        "LED indicators and buzzer",
+        "Entry/exit counting requires validation"
+      ],
+      "technologies_es": [
+        "Arduino UNO",
+        "Sensores ultrasónicos",
+        "LCD I2C"
+      ],
+      "technologies_en": [
+        "Arduino UNO",
+        "Ultrasonic sensors",
+        "I2C LCD"
+      ],
+      "included_es": [
+        "Código fuente identificado"
+      ],
+      "included_en": [
+        "Identified source code"
+      ],
+      "validation_notes_es": [
+        "Corregir detección de secuencia para determinar dirección",
+        "Evitar conteos duplicados por cambios de estado",
+        "Revisar límite de aforo y alarma",
+        "Probar con diferentes velocidades y separación entre personas"
+      ],
+      "validation_notes_en": [
+        "Correct sequence detection to determine direction",
+        "Prevent duplicate counts from state changes",
+        "Review occupancy limit and alarm behavior",
+        "Test different walking speeds and person spacing"
+      ],
+      "files": [
+        ".ino"
+      ],
+      "license": "pending",
+      "audit_status": "preliminary"
+    },
+    {
+      "id": "PRY-INS-001",
+      "slug": "sistema-calidad-agua",
+      "name_es": "Sistema de calidad de agua – Diseño y simulación",
+      "name_en": "Water Quality System – Design & Simulation",
+      "category": "instrumentation",
+      "product_type": [
+        "digital_project",
+        "professional_package"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": null,
+      "description_es": "Carpeta de proyecto con documento Calidad de agua.docx, tabla de variables, archivos de simulación Proteus y recursos gráficos. Las variables medidas, sensores, circuito y código deben revisarse para definir el alcance real del sistema.",
+      "description_en": "Project folder containing a water quality document, variable table, Proteus simulation files and graphic resources. Measured variables, sensors, circuit and code must be reviewed to establish the system's actual scope.",
+      "features_es": [
+        "Documento Calidad de agua.docx",
+        "Tabla de variables en Excel",
+        "Proyectos Proteus (.pdsprj)",
+        "Recursos gráficos y carpeta de código identificados",
+        "Arquitectura y mediciones pendientes de inspección"
+      ],
+      "features_en": [
+        "Water quality document",
+        "Variable table in Excel",
+        "Proteus projects (.pdsprj)",
+        "Graphic resources and code folder identified",
+        "Architecture and measurements pending inspection"
+      ],
+      "technologies_es": [
+        "Proteus",
+        "Microsoft Word",
+        "Microsoft Excel",
+        "Adobe Illustrator"
+      ],
+      "technologies_en": [
+        "Proteus",
+        "Microsoft Word",
+        "Microsoft Excel",
+        "Adobe Illustrator"
+      ],
+      "included_es": [
+        "Documentación disponible",
+        "Tabla de variables",
+        "Archivos de simulación identificados"
+      ],
+      "included_en": [
+        "Available documentation",
+        "Variable table",
+        "Identified simulation files"
+      ],
+      "validation_notes_es": [
+        "Revisar codigo_final y la carpeta solido",
+        "Identificar variables y sensores reales",
+        "Abrir y verificar los proyectos Proteus",
+        "Comprobar correspondencia entre documento, tabla, circuito y código"
+      ],
+      "validation_notes_en": [
+        "Review codigo_final and solido folders",
+        "Identify actual variables and sensors",
+        "Open and verify Proteus projects",
+        "Check consistency between document, table, circuit and code"
+      ],
+      "files": [
+        ".docx",
+        ".xlsx",
+        ".pdsprj",
+        ".EDF",
+        ".ai"
+      ],
+      "license": "pending",
+      "audit_status": "preliminary"
+    },
+    {
+      "id": "PRY-IOT-003",
+      "slug": "sistema-aspersion-automatizado",
+      "name_es": "Sistema de aspersión automatizado",
+      "name_en": "Automated Sprinkler System",
+      "category": "iot",
+      "product_type": [
+        "digital_project",
+        "complete_hardware"
+      ],
+      "status": "draft",
+      "visible": false,
+      "price": null,
+      "currency": "USD",
+      "gumroad_url": null,
+      "image": null,
+      "description_es": "Proyecto organizado en carpetas de desplazamiento, versión final, pesticida y pruebas de comunicación. Incluye documentación de materiales y librerías, una imagen MPU6050 y un diagrama de conexiones GIF. La función exacta de cada módulo está pendiente de revisión.",
+      "description_en": "Project organized into displacement, final, pesticide and communication-test folders. It includes materials and library documents, an MPU6050 image and a GIF connection diagram. The exact function of each module is pending review.",
+      "features_es": [
+        "Carpetas de desplazamiento, final, pesticida y pruebas de comunicación",
+        "Documentos de materiales y librerías",
+        "Imagen mpU6050.jpg",
+        "Diagrama de conexiones CONEXIONES.gif",
+        "Código y arquitectura pendientes de inspección"
+      ],
+      "features_en": [
+        "Displacement, final, pesticide and communication-test folders",
+        "Materials and libraries documents",
+        "mpu6050.jpg image",
+        "CONEXIONES.gif connection diagram",
+        "Code and architecture pending inspection"
+      ],
+      "technologies_es": [
+        "Microcontrolador por confirmar",
+        "MPU6050 aparece en los recursos; integración no verificada"
+      ],
+      "technologies_en": [
+        "Microcontroller to be confirmed",
+        "MPU6050 appears in resources; integration not verified"
+      ],
+      "included_es": [
+        "Documentación de materiales",
+        "Documentación de librerías",
+        "Diagrama GIF",
+        "Recursos gráficos identificados"
+      ],
+      "included_en": [
+        "Materials documentation",
+        "Libraries documentation",
+        "GIF diagram",
+        "Identified graphic resources"
+      ],
+      "validation_notes_es": [
+        "Inspeccionar carpetas final y pesticida",
+        "Identificar placa, sensores, actuadores y alimentación",
+        "Verificar comunicación y desplazamiento",
+        "Confirmar si MPU6050 forma parte del circuito final"
+      ],
+      "validation_notes_en": [
+        "Inspect final and pesticide folders",
+        "Identify board, sensors, actuators and power supply",
+        "Verify communication and movement",
+        "Confirm whether MPU6050 is part of the final circuit"
+      ],
+      "files": [
+        ".docx",
+        ".jpg",
+        ".gif"
+      ],
+      "license": "pending",
+      "audit_status": "preliminary"
     }
   ]
 }
