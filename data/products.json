@@ -55,7 +55,7 @@
         "professional_package"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,
@@ -90,7 +90,7 @@
         "digital_project"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,
@@ -154,7 +154,7 @@
         "professional_package"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,
@@ -219,7 +219,7 @@
         "complete_hardware"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,
@@ -285,7 +285,7 @@
         "professional_package"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,
@@ -361,7 +361,7 @@
         "complete_hardware"
       ],
       "status": "draft",
-      "visible": false,
+      "visible": true,
       "price": null,
       "currency": "USD",
       "gumroad_url": null,

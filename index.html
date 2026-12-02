@@ -217,7 +217,7 @@ footer{
   function renderProducts() {
     const published = products.filter(product =>
       product.visible === true &&
-      product.status === 'published' &&
+      ['published', 'draft'].includes(product.status) &&
       (selectedCategory === 'all' ||
        product.category === selectedCategory)
     );
@@ -247,14 +247,15 @@ footer{
       <div class="project-tag">
         ${escapeHTML(product.category.toUpperCase())}
       </div>
+      ${product.status === 'draft' ? `<p class="project-tag">${currentLanguage === 'es' ? 'FICHA EN PREPARACIÓN · NO DISPONIBLE PARA VENTA' : 'PREVIEW · NOT YET FOR SALE'}</p>` : ''}
   
       <h3>${escapeHTML(name)}</h3>
       <p>${escapeHTML(description)}</p>
   
       <p class="project-tag">
         ${currentLanguage === 'es'
-          ? 'VER DETALLES →'
-          : 'VIEW DETAILS →'}
+          ? (product.status === 'draft' ? 'VER FICHA PRELIMINAR →' : 'VER DETALLES →')
+          : (product.status === 'draft' ? 'VIEW PREVIEW →' : 'VIEW DETAILS →')}
       </p>
 
   </a>`;
