@@ -248,7 +248,11 @@
         availability: "Disponibilidad comercial",
         comingSoon: "Este producto estará disponible próximamente.",
         details: "Estamos preparando los detalles técnicos de este proyecto.",
-        category: "Categoría"
+        category: "Categoría",
+        technologies: "Tecnologías",
+        included: "Archivos incluidos",
+        validation: "Validaciones técnicas pendientes",
+        draft: "Ficha preliminar — todavía no está a la venta"
       },
 
       en: {
@@ -260,7 +264,11 @@
         availability: "Commercial availability",
         comingSoon: "This product will be available soon.",
         details: "Technical details for this project are being prepared.",
-        category: "Category"
+        category: "Category",
+        technologies: "Technologies",
+        included: "Included files",
+        validation: "Pending technical validation",
+        draft: "Preliminary product sheet — not for sale yet"
       }
     };
 
@@ -371,6 +379,20 @@
         `
         : `<p class="description">${t.details}</p>`;
 
+      const listSection = (title, items) => items && items.length
+        ? `<section><h2>${title}</h2><ul class="features">${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul></section>`
+        : "";
+
+      const technologies = en
+        ? (product.technologies_en || [])
+        : (product.technologies_es || []);
+      const included = en
+        ? (product.included_en || [])
+        : (product.included_es || []);
+      const validation = en
+        ? (product.validation_notes_en || [])
+        : (product.validation_notes_es || []);
+
       container.innerHTML = `
         ${imageHTML}
 
@@ -393,8 +415,12 @@
           ${featuresHTML}
         </section>
 
+        ${listSection(t.technologies, technologies)}
+        ${listSection(t.included, included)}
+        ${listSection(t.validation, validation)}
+
         <section class="notice">
-          <strong>${t.availability}</strong>
+          <strong>${t.draft}</strong>
           <p>${t.comingSoon}</p>
         </section>
       `;
